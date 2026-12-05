@@ -308,10 +308,6 @@ before a process can enter CPU scheduling:
 -   Processes that individually fit are admitted and may compete for
     physical frames through the FIFO demand pager.
 
-This is a project-specific admission rule. It is distinct from
-conventional virtual-memory systems that may allow a process larger than
-physical RAM to execute when its active working set fits.
-
 ## Data Structures Used
 
   -----------------------------------------------------------------------
@@ -358,27 +354,6 @@ Use the following commands to inspect runtime behavior:
     page-out counters
 -   `report-util` --- saves the screen-list report to `csopesy-log.txt`
 
-## Validation Notes
-
-The updated implementation was built on Linux using GCC in C++17 mode
-with warning flags enabled. The implementation notes record the
-following observed test outcomes:
-
--   A four-core configuration reached 100% CPU utilization with positive
-    and increasing memory use.
--   A constrained-memory, multi-process configuration generated
-    substantial page-in and page-out activity. Exact totals depend on
-    runtime and the generated instruction stream.
--   With a non-zero `delay-per-exec`, periodic sampling observed both
-    idle and fully utilized CPU states.
--   A sixteen-core configuration exceeded the 50% CPU utilization target
-    while recording page-in activity.
--   When each process required 32 KB but total physical memory was 16
-    KB, processes remained blocked and CPU utilization remained at 0%.
-
-These are observed test results, not guarantees for every machine or
-run. Process generation, random instruction access, and execution
-duration affect runtime counters.
 
 ## Notes
 
@@ -388,11 +363,6 @@ duration affect runtime counters.
     be created or updated during execution.
 -   Runtime statistics such as page-in and page-out totals vary with
     workload and execution time.
-
-## License
-
-No license is specified in this repository. Add a `LICENSE` file if you
-intend to publish the project with explicit reuse permissions.
 
 
 ## AI Use Disclosure
